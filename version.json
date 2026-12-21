@@ -1,14 +1,14 @@
 {
   "app": "大明灵控",
-  "notes": "v1.44 安全修复：①中继认证链路加固——首条消息与 auth 字段（房间/角色/密码）增加类型与长度校验，且在任何状态变更之前完成，畸形认证（JSON 数组/非字符串密码等）不再触发服务端未处理异常；②房间清理保证——密码校验、配对与主消息循环整体纳入 try/finally，任何未预期异常都保证回收房间，不再残留「幽灵对端」；③房间/密码长度上限（64/128 字符），杜绝超长键值撑内存（中继为全网唯一公共节点，rooms 可被远程打爆导致全员掉线，本版封堵）；④控制端消息兜底——非 dict 的合法 JSON 直接忽略，与电脑端/中继对齐。含 v1.43（自动更新缺 SHA-256 拒绝更新 / 自建中转证书缺失握手失败而非放行 / 中继非常规消息不掉线 / 电脑端消息兜底 / 设置项原子生效 / 日志密码打码）与 v1.42 全部稳定性修复。",
-  "phone_apk": "https://ijw90000.github.io/daming-lingkong-release/DamingLingkong-Phone-v1.44.apk",
-  "phone_apk_sha256": "8b806150da89fa4ce5a80195fdf48f804dd31408922b289a39a54e9bf9e2f286",
+  "version": "1.45",
+  "url": "https://ijw90000.github.io/daming-lingkong-release/DamingLingkong-PC-v1.45.exe",
+  "size": 12881782,
+  "sha256": "2f683ee25c972a64849b87b81464821f0f28f4b2503387bc9e2f901710d4c7d9",
+  "updated": "2026-12-21",
+  "notes": "v1.45 旧域名自动迁移：被控端与控制端检测到配置里仍填着已停服的旧平台域名 *.app.workbuddy.link（现返回 403）时，自动切换到自建中继 wss://relay.vi.gs/ws 并写回配置，房间号与密码一律不动，老用户开箱即恢复连接。含 v1.44（中继认证链路加固、房间清理 try/finally、房间/密码长度上限、控制端消息兜底）与 v1.43/v1.42 全部安全与稳定性修复。",
+  "phone_apk": "https://ijw90000.github.io/daming-lingkong-release/DamingLingkong-Phone-v1.45.apk",
   "phone_apk_size": 5260177,
-  "phone_note": "v1.44 同步（versionCode 27）：本次为电脑端与中继的安全修复，手机端无代码变更（dex 与近几版一致，仅版本号升级）；连接方式不变——仍按电脑端状态窗显示的房间号/密码填写，服务器 wss://relay.vi.gs/ws 永久不变。",
-  "phone_version_code": 27,
-  "sha256": "e80ddd9d770153c0de198a80da82f2c333e86f5c3fad5dc0641c65bfb66a30b8",
-  "size": 12881624,
-  "updated": "2026-10-25",
-  "url": "https://ijw90000.github.io/daming-lingkong-release/DamingLingkong-PC-v1.44.exe",
-  "version": "1.44"
+  "phone_apk_sha256": "13fa320134a9e164b422eb9e00bef91d00ec6f83cb4e8f8d3d1f3840f78912bd",
+  "phone_note": "v1.45 同步（versionCode 28）：本次为电脑端旧域名自动迁移修复，手机端无代码变更（dex 与近几版一致，仅版本号升级）；连接方式不变——仍按电脑端状态窗显示的房间号/密码填写，服务器 wss://relay.vi.gs/ws 永久不变。",
+  "phone_version_code": 28
 }
