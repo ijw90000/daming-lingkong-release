@@ -1,14 +1,15 @@
 {
   "app": "大明灵控",
-  "version": "1.45",
-  "url": "https://ijw90000.github.io/daming-lingkong-release/DamingLingkong-PC-v1.45.exe",
-  "size": 12881782,
-  "sha256": "2f683ee25c972a64849b87b81464821f0f28f4b2503387bc9e2f901710d4c7d9",
+  "version": "1.46",
+  "url": "https://ijw90000.github.io/daming-lingkong-release/DamingLingkong-PC-v1.46.exe",
+  "size": 12887389,
+  "sha256": "e68284530ed9d4d357ad639935a9de3fe02133cddf4074b887438ab0d8d43498",
   "updated": "2026-12-21",
-  "notes": "v1.45 旧域名自动迁移：被控端与控制端检测到配置里仍填着已停服的旧平台域名 *.app.workbuddy.link（现返回 403）时，自动切换到自建中继 wss://relay.vi.gs/ws 并写回配置，房间号与密码一律不动，老用户开箱即恢复连接。含 v1.44（中继认证链路加固、房间清理 try/finally、房间/密码长度上限、控制端消息兜底）与 v1.43/v1.42 全部安全与稳定性修复。",
-  "phone_apk": "https://ijw90000.github.io/daming-lingkong-release/DamingLingkong-Phone-v1.45.apk",
+  "notes": "v1.46 安全加固：①更新包签名校验——版本清单新增 Ed25519 签名，客户端内置公钥验签，通过才下载安装，发布通道被入侵也无法伪造更新包（旧版只比对同源 SHA-256），更新地址强制 https + 域名白名单；②更新失败自动回滚——切换失败不再删除旧版本，新版启动后连不上服务器会自动换回上一版，避免一次更新把被控端变成砖；③被控端加门禁——未配对状态不再执行命令/电源/文件/剪贴板等指令，明文连接仅允许本机回环地址；④中继加固——先验密码再接管连接（原可被错密码踢下线造成 DoS）、房间密码服务端预注册、连接限流与日志轮转、拦截伪造状态消息、旧连接不再能注入消息；⑤细节修复——修饰键改为显式按下/松开（不再松 Win 弹开始菜单）、静止画面重连不再黑屏、断开时释放所有按键；⑥明文凭据清理——源码与归档仓不再含房间号/口令/签名口令明文，签名口令已轮换。含 v1.45（旧平台域名自动迁移）与 v1.44/v1.43/v1.42 全部安全与稳定性修复。",
+  "phone_apk": "https://ijw90000.github.io/daming-lingkong-release/DamingLingkong-Phone-v1.46.apk",
   "phone_apk_size": 5260177,
-  "phone_apk_sha256": "13fa320134a9e164b422eb9e00bef91d00ec6f83cb4e8f8d3d1f3840f78912bd",
-  "phone_note": "v1.45 同步（versionCode 28）：本次为电脑端旧域名自动迁移修复，手机端无代码变更（dex 与近几版一致，仅版本号升级）；连接方式不变——仍按电脑端状态窗显示的房间号/密码填写，服务器 wss://relay.vi.gs/ws 永久不变。",
-  "phone_version_code": 28
+  "phone_apk_sha256": "7f3d0b9390fcfea66a69c349833182b18759c86ccab2159939cb942c9b7f94a6",
+  "phone_note": "v1.46 同步（versionCode 146）：本次为电脑端与中继的安全加固，手机端代码无变更（仅版本号升级）。重要：本次 APK 签名密钥已轮换，手机上必须先卸载旧版再安装新版（签名不一致无法覆盖安装）；连接方式不变——仍按电脑端状态窗显示的房间号/密码填写，服务器 wss://relay.vi.gs/ws 永久不变。",
+  "phone_version_code": 146,
+  "signature": "1tTIM0XbpZyVm2Yv61P8ij3oKcKVPsnQdlopwENCNL3vvNvXWnlg3wkLJsFDqfqoFiRYVPzf30Zdx5GP1zudCA=="
 }
